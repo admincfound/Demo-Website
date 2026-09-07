@@ -1,6 +1,5 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import Shell from "../components/Shell";
 import Reveal from "../components/Reveal";
 import PageCTA from "../components/PageCTA";
@@ -24,14 +23,14 @@ const slugToService: Record<string, string> = {
 };
 
 export default function Appointment() {
-  const searchParams = useSearchParams();
-  const requestedService = searchParams.get("service") || "";
-  const initialService = slugToService[requestedService] || (serviceOptions.includes(requestedService) ? requestedService : "");
-  const [selectedService, setSelectedService] = useState(initialService);
+  const [selectedService, setSelectedService] = useState("");
 
   useEffect(() => {
-    if (initialService) setSelectedService(initialService);
-  }, [initialService]);
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = params.get("service") || "";
+    const service = slugToService[requestedService] || (serviceOptions.includes(requestedService) ? requestedService : "");
+    if (service) setSelectedService(service);
+  }, []);
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
